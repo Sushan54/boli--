@@ -1,0 +1,6 @@
+[33m3c0b41d[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32msecurity/hardening[m[33m)[m feat: finalize BOLI voice and workspace redesign
+[33m18a31ed[m[33m ([m[1;32mmaster[m[33m)[m chore: stabilize BOLI AI and expand AI provider support
+[33m450f40c[m feat(ai): integrate Gemini as primary provider
+[33mccd3c54[m Delete .env.example
+[33m410d529[m chore: trigger fresh Vercel deployment
+[33m3378821[m Initial clean BOLO AI release

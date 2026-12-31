@@ -1,0 +1,1 @@
+- [Tarka Integration Audit](.claude/projects/c--Users-asus/memory/tarka-integration.md) — Initial audit of Tarka integration and BOLI AI provider architecture

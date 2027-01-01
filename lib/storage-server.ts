@@ -1,10 +1,4 @@
-import { S3Client, PutObjectCommand, GetObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s3'
-import { headers } from 'next/headers'
-import { NextResponse } from 'next/server'
-import { auth } from '@/lib/auth'
-import { db } from '@/lib/db'
-import { files } from '@/lib/db/schema'
-import { eq, and, isNull } from 'drizzle-orm'
+import { S3Client } from '@aws-sdk/client-s3'
 
 export const MAX_FILE_SIZE = 10 * 1024 * 1024 // 10MB limit
 
@@ -21,6 +15,7 @@ export function validateFileSignature(buffer: Buffer, declaredType: string): boo
   }
   // WebP: RIFF ... WEBP (bytes 0-3 "RIFF", bytes 8-11 "WEBP")
   if (declaredType === 'image/webp') {
+    if (buffer.length < 12) return false
     const riff = buffer.toString('ascii', 0, 4) === 'RIFF'
     const webp = buffer.toString('ascii', 8, 12) === 'WEBP'
     return riff && webp

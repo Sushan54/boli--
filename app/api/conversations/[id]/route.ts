@@ -5,6 +5,7 @@ import { auth } from '@/lib/auth'
 import { db } from '@/lib/db'
 import { conversations, messages } from '@/lib/db/schema'
 import { getRateLimitRetryAfter } from '@/lib/api-rate-limit'
+import { messageIdPattern } from '@/lib/chat-utils'
 
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   const session = await auth.api.getSession({ headers: await headers() })
@@ -12,6 +13,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   const retryAfter = await getRateLimitRetryAfter(`conversation-read:${session.user.id}`, 120)
   if (retryAfter) return NextResponse.json({ error: 'Too many requests. Please wait before trying again.' }, { status: 429, headers: { 'Retry-After': String(retryAfter) } })
   const { id } = await params
+  if (!messageIdPattern.test(id)) return NextResponse.json({ error: 'Not found' }, { status: 404 })
   const [conversation] = await db.select({ id: conversations.id }).from(conversations)
     .where(and(eq(conversations.id, id), eq(conversations.userId, session.user.id))).limit(1)
   if (!conversation) return NextResponse.json({ error: 'Not found' }, { status: 404 })

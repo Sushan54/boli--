@@ -2,12 +2,13 @@ import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { BoloWorkspace } from '@/components/bolo-workspace'
 import { auth } from '@/lib/auth'
-import { db } from '@/lib/db'
+import { db, isDatabaseConfigured } from '@/lib/db'
 import { conversations, messages, userSettings, usageRecords } from '@/lib/db/schema'
 import { normalizeModelPreference } from '@/lib/ai-models'
 import { and, desc, eq, sql } from 'drizzle-orm'
 
 export default async function Page() {
+  if (!isDatabaseConfigured) redirect('/sign-in')
   const session = await auth.api.getSession({ headers: await headers() })
   if (!session?.user) redirect('/sign-in')
 

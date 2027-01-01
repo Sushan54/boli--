@@ -83,7 +83,7 @@ export class OpenAIProvider implements AIProvider {
     const start = Date.now()
     try {
       const target = model ?? this.defaultModel
-      if (!process.env.OPENAI_API_KEY) {
+      if (!(this.config.apiKey ?? process.env.OPENAI_API_KEY)) {
         return { ok: false, provider: this.provider, model: target, error: 'Server-side OpenAI API key is not configured.' }
       }
       // A lightweight check: attempt to construct the model handle. The real

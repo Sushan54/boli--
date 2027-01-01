@@ -101,7 +101,7 @@ export class GeminiProvider implements AIProvider {
     const start = Date.now()
     try {
       const target = model ?? this.defaultModel
-      if (!process.env.GEMINI_API_KEY) {
+      if (!(this.config.apiKey ?? process.env.GEMINI_API_KEY)) {
         return { ok: false, provider: this.provider, model: target, error: 'Server-side Gemini API key is not configured.' }
       }
       // A lightweight check: attempt to construct the model handle. The real

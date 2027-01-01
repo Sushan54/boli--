@@ -7,7 +7,6 @@ import { parseFormDataWithinLimit, RequestBodyTooLargeError } from '@/lib/bounde
 import { db } from '@/lib/db'
 import { files } from '@/lib/db/schema'
 import { MAX_FILE_SIZE, validateFileSignature, getS3Client } from '@/lib/storage-server'
-import { eq } from 'drizzle-orm'
 import { randomUUID } from 'crypto'
 
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf', 'text/plain']

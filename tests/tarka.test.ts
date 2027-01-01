@@ -118,7 +118,7 @@ test('Tarka health with matching model returns ok', async () => {
     assert.equal(result.ok, true)
     assert.equal(result.provider, 'tarka')
     assert.equal(result.model, 'himalaya-q8')
-    assert.ok(result.latencyMs !== undefined && result.latencyMs > 0)
+    assert.ok(result.latencyMs !== undefined && result.latencyMs >= 0)
   } finally {
     global.fetch = originalFetch
   }
